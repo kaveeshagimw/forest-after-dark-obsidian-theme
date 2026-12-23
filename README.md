@@ -2,6 +2,10 @@
 
 A nature-inspired dark theme for [Obsidian](https://obsidian.md) that isn't another black-and-purple setup. It uses deep forest green, sage and moss accents, warm cream text, muted olive highlights, soft borders and elegant serif headings.
 
+Forest After Dark is free and always will be. If it has made your vault a nicer place to think, you can [buy me a coffee](https://buymeacoffee.com/kaveeshaonobsidian). It helps me keep this theme working as Obsidian changes, and make the next one.
+
+<a href="https://www.buymeacoffee.com/kaveeshaonobsidian"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="217" height="60"></a>
+
 ![Forest After Dark](./images/gallery-reading.png)
 
 ![Forest After Dark in light mode](./images/gallery-light-reading.png)
@@ -100,10 +104,6 @@ The theme bundles no fonts and fetches nothing. It uses the first of these that 
 - Small labels and code: **JetBrains Mono**, IBM Plex Mono, Cascadia Mono or Consolas
 
 Cormorant Garamond and Manrope are free, and the theme looks best with them installed.
-
-## Support
-
-Forest After Dark is free and always will be. If it has made your vault a nicer place to think, you can [buy me a coffee](https://buymeacoffee.com/kaveeshaonobsidian). It helps me keep this theme working as Obsidian changes, and make the next one.
 
 ## Licence
 
