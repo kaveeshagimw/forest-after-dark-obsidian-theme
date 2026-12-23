@@ -2,7 +2,24 @@
 
 A nature-inspired dark theme for [Obsidian](https://obsidian.md) that isn't another black-and-purple setup. It uses deep forest green, sage and moss accents, warm cream text, muted olive highlights, soft borders and elegant serif headings.
 
-<!-- Screenshots go here once they are taken; see images/README.md. -->
+![Forest After Dark](./images/gallery-reading.png)
+
+<details>
+<summary>More screenshots</summary>
+
+**Checklists, leaf bullets and woodland callouts**
+
+![Checklists, leaf bullets and woodland callouts](./images/gallery-lists.png)
+
+**Callouts, code and footnotes**
+
+![Callouts, code and footnotes](./images/gallery-callouts.png)
+
+**Graph view: the wood wide web**
+
+![Graph view: the wood wide web](./images/gallery-graph.png)
+
+</details>
 
 ## What it looks like
 
