@@ -157,6 +157,30 @@ settings:
     type: variable-text
     default: 42rem
 
+  -
+    id: fad-heading-graph
+    title: Graph view
+    type: heading
+    level: 1
+    collapsed: true
+
+  -
+    id: fad-graph-threads
+    title: Mycelium threads
+    description: "How strongly the links between notes show in the graph."
+    type: variable-number-slider
+    default: 0.38
+    min: 0.1
+    max: 1
+    step: 0.05
+
+  -
+    id: fad-graph-plain
+    title: Bare map
+    description: "Removes the mist, fireflies, grain, contours and label from behind the graph."
+    type: class-toggle
+    default: false
+
 */
 
 
@@ -1259,27 +1283,148 @@ button.mod-cta:hover {
 
 /* ==========================================================================
    21. GRAPH VIEW
-   Notes as seeds on a contour map of the wood.
+   The wood wide web. Notes are seeds, the links between them threads of
+   mycelium, and the note you are on a lantern. It all lies on a contour map
+   of the wood, with mist in the hollows and a few fireflies.
+
+   The graph is drawn on a transparent canvas, so everything painted on
+   .view-content shows through behind it. Obsidian reads each graph colour,
+   with its opacity, from hidden .graph-view.color-* elements: the --graph-*
+   variables cover the main ones, and the rules after them set the hover
+   highlights, the ring round the focused note and the arrows, which have no
+   variables. The frame and label are pseudo-elements on .view-content at
+   z-index -1, so they sit under the canvas and take no pointer events.
    ========================================================================== */
+
+body {
+  --fad-graph-threads: 0.38;
+  --fad-graph-label: "\2767  the wood wide web";
+}
 
 .theme-dark,
 .theme-light {
   --graph-node: var(--fad-cream-dim);
-  --graph-node-focused: var(--fad-accent-bright);
+  --graph-node-focused: var(--fad-chanterelle);
   --graph-node-tag: var(--fad-moss);
-  --graph-node-attachment: var(--fad-chanterelle);
+  --graph-node-attachment: var(--fad-bracken);
   --graph-node-unresolved: var(--fad-cream-faint);
-  --graph-line: var(--fad-border-hi);
+  --graph-line: var(--fad-sage);
   --graph-text: var(--fad-cream-dim);
+
+  --fad-firefly: color-mix(in srgb, var(--fad-chanterelle) 85%, transparent);
+  --fad-firefly-halo: color-mix(in srgb, var(--fad-chanterelle) 16%, transparent);
 }
 
-.workspace-leaf-content[data-type="graph"] > .view-content,
-.workspace-leaf-content[data-type="localgraph"] > .view-content {
+.graph-view.color-line {
+  opacity: var(--fad-graph-threads);
+}
+
+.graph-view.color-arrow {
+  color: var(--fad-sage);
+  opacity: 0.6;
+}
+
+/* Hovering a note lights it and its neighbours like a lantern. */
+.graph-view.color-circle,
+.graph-view.color-fill-highlight,
+.graph-view.color-line-highlight {
+  color: var(--fad-chanterelle);
+}
+
+/* --- The map -------------------------------------------------------------- */
+
+.workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background-color: var(--background-primary);
   background-image:
+    radial-gradient(ellipse 40% 26% at 24% 72%, var(--fad-mist), transparent 70%),
+    radial-gradient(ellipse 34% 22% at 78% 28%, var(--fad-mist), transparent 70%),
+    radial-gradient(ellipse at center, transparent 50%, var(--fad-shade) 100%),
+    var(--fad-grain),
     repeating-radial-gradient(ellipse 130% 90% at 38% 62%,
       transparent 0 68px,
       color-mix(in srgb, var(--fad-border) 70%, transparent) 68px 69px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 180px 180px, 100% 100%;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
+}
+
+body.fad-graph-plain .workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content {
+  background-image: none;
+}
+
+/* Fireflies, glimmering slowly. */
+@keyframes fad-glimmer {
+  from { opacity: 0.35; }
+  to   { opacity: 1; }
+}
+
+.workspace-leaf-content[data-type="graph"] > .view-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 12% 18%, var(--fad-firefly) 0 1.5px, var(--fad-firefly-halo) 2.5px, transparent 10px),
+    radial-gradient(circle at 31% 64%, var(--fad-firefly) 0 1px, var(--fad-firefly-halo) 2px, transparent 8px),
+    radial-gradient(circle at 47% 12%, var(--fad-firefly) 0 1.2px, var(--fad-firefly-halo) 2px, transparent 9px),
+    radial-gradient(circle at 63% 83%, var(--fad-firefly) 0 1.5px, var(--fad-firefly-halo) 2.5px, transparent 10px),
+    radial-gradient(circle at 82% 46%, var(--fad-firefly) 0 1px, var(--fad-firefly-halo) 2px, transparent 8px),
+    radial-gradient(circle at 91% 14%, var(--fad-firefly) 0 1.2px, var(--fad-firefly-halo) 2px, transparent 9px),
+    radial-gradient(circle at 8% 88%, var(--fad-firefly) 0 1px, var(--fad-firefly-halo) 2px, transparent 8px),
+    radial-gradient(circle at 56% 40%, var(--fad-firefly) 0 0.8px, transparent 6px);
+  animation: fad-glimmer 4.5s ease-in-out infinite alternate;
+}
+
+.workspace-leaf-content[data-type="graph"] > .view-content::after {
+  content: var(--fad-graph-label);
+  position: absolute;
+  left: 1.6rem;
+  bottom: 1.2rem;
+  z-index: -1;
+  pointer-events: none;
+  font-family: var(--fad-font-heading);
+  font-size: 1.05rem;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  color: var(--fad-cream-faint);
+}
+
+body.fad-graph-plain .workspace-leaf-content[data-type="graph"] > .view-content::before,
+body.fad-graph-plain .workspace-leaf-content[data-type="graph"] > .view-content::after,
+body.is-mobile .workspace-leaf-content[data-type="graph"] > .view-content::before,
+body.is-mobile .workspace-leaf-content[data-type="graph"] > .view-content::after {
+  content: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-leaf-content[data-type="graph"] > .view-content::before {
+    animation: none;
+  }
+}
+
+/* --- The controls, as a field guide --------------------------------------- */
+
+.graph-controls {
+  background-color: color-mix(in srgb, var(--fad-clearing) 94%, transparent);
+  border-color: var(--fad-border-hi);
+}
+
+.graph-controls .graph-control-section > .tree-item-self {
+  font-family: var(--fad-font-heading);
+  font-size: 1.02rem;
+  font-style: italic;
+  color: var(--fad-sage);
+}
+
+.graph-controls .graph-control-section + .graph-control-section {
+  border-top: 1px solid var(--fad-border);
+}
+
+.graph-controls .setting-item-name {
+  color: var(--fad-cream-dim);
 }
 
 

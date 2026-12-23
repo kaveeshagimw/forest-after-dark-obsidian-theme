@@ -20,4 +20,7 @@ First version.
   `season`.
 - Style Settings: default accent, grain, mist, type label, fonts, serif body
   text, capital titles.
+- The graph view as the wood wide web: mycelium threads, lantern-lit
+  hover highlights, mist and slowly glimmering fireflies over the contour
+  map. Style Settings: thread strength, and a bare map.
 - Styling for Dataview, Kanban and Calendar; mobile and print passes.
