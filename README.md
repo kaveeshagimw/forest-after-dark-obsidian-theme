@@ -4,6 +4,8 @@ A nature-inspired dark theme for [Obsidian](https://obsidian.md) that isn't anot
 
 ![Forest After Dark](./images/gallery-reading.png)
 
+![Forest After Dark in light mode](./images/gallery-light-reading.png)
+
 <details>
 <summary>More screenshots</summary>
 
@@ -18,6 +20,18 @@ A nature-inspired dark theme for [Obsidian](https://obsidian.md) that isn't anot
 **Graph view: the wood wide web**
 
 ![Graph view: the wood wide web](./images/gallery-graph.png)
+
+**Light mode: checklists and leaf bullets**
+
+![Light mode: checklists and leaf bullets](./images/gallery-light-lists.png)
+
+**Light mode: callouts and code**
+
+![Light mode: callouts and code](./images/gallery-light-callouts.png)
+
+**Light mode: the wood wide web**
+
+![Light mode: the wood wide web](./images/gallery-light-graph.png)
 
 </details>
 

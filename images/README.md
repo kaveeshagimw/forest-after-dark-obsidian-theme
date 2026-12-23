@@ -7,6 +7,10 @@
 | `gallery-lists.png` | Dark: checklist, leaf bullets, numbered list, minor headings, callouts. |
 | `gallery-callouts.png` | Dark: woodland callouts, code block, footnote. |
 | `gallery-graph.png` | Dark: graph view on the contour map, with fireflies. |
+| `gallery-light-reading.png` | Light: a typed note's label, title, properties, prose, headings, table. |
+| `gallery-light-lists.png` | Light: table, checklist, leaf bullets, numbered list, minor headings. |
+| `gallery-light-callouts.png` | Light: woodland callouts, code block, footnote. |
+| `gallery-light-graph.png` | Light: graph view on the contour map, with fireflies. |
 
 Raw captures (`Screenshot *.png`) are git-ignored; only renamed copies are
 committed.
